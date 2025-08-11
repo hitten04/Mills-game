@@ -1,0 +1,23 @@
+# Python
+*.pyc
+__pycache__/
+.Python
+venv/
+env/
+
+# Django
+*.log
+*.pot
+*.mo
+*.sqlite3
+media/
+static/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.Trashes
+Thumbs.db

@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nine Men's Morris</title>
+    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+<body>
+    <h1>Nine Men's Morris</h1>
+    <div id="game-container">
+        <div id="board">
+            {% for i in ""|center:24 %}
+            <div class="point" data-pos="{{ forloop.counter0 }}"><span>{{ forloop.counter0 }}</span></div>
+            {% endfor %}
+        </div>
+        <div id="game-info">
+            <p>Status: <span id="status">{{ status }}</span></p>
+            <p>Phase: <span id="phase">{{ phase }}</span></p>
+            <p>Player: <span id="player">{{ player }}</span></p>
+            <button id="reset-btn">Reset Game</button>
+        </div>
+        <div id="game-history">
+            <h3>Game History</h3>
+            <ul id="history-list">
+                {% for entry in history %}
+                    <li>{{ entry }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const boardState = {{ board|safe }};
+        const gameId = {{ game.id }};
+        const csrfToken = "{{ csrf_token }}";
+        const gameHistory = {{ history|safe }};
+    </script>
+    <script src="{% static 'game/main.js' %}"></script>
+</body>
+</html>
