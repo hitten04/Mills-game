@@ -81,7 +81,7 @@ $(document).ready(function() {
 
     function drawLines() {
         $('#board').find('.line').remove(); // Clear existing lines
-            const pointRadius = 15; // Half of point content width/height
+            const pointRadius = 25; // Half of point content width/height
             const borderWidth = 2; // Border width of the point
             const effectiveRadius = pointRadius; // Lines should connect to the center of the point's border
             const lineWidth = 2; // Width/Height of the line

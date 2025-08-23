@@ -134,15 +134,15 @@ class GameLogic:
     def check_win_condition(self):
         if self.game.phase == 'movement' or self.game.phase == 'flying':
             if self.game.player1_pieces < 3:
-                self.game.status = 'win_player_2'
+                self.game.status = 'AI WIN'
             elif self.game.player2_pieces < 3:
-                self.game.status = 'win_player_1'
+                self.game.status = 'YOU WIN'
             else:
                 # Check if a player has no valid moves
                 if self.game.player == 1 and not self.has_valid_moves(1):
-                    self.game.status = 'win_player_2'
+                    self.game.status = 'AI WIN'
                 elif self.game.player == 2 and not self.has_valid_moves(2):
-                    self.game.status = 'win_player_1'
+                    self.game.status = 'YOU WIN'
 
     def has_valid_moves(self, player):
         if self.game.phase == 'movement':
